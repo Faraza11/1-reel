@@ -1,0 +1,233 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #0a0f1e, #03050b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* animated glowing background orbs */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 20%, rgba(0, 255, 255, 0.08), transparent 50%);
+      pointer-events: none;
+      animation: drift 12s infinite alternate;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 80%, rgba(255, 0, 255, 0.08), transparent 50%);
+      pointer-events: none;
+      animation: drift2 14s infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translateX(-2%) scale(1); opacity: 0.4; }
+      100% { transform: translateX(2%) scale(1.2); opacity: 0.8; }
+    }
+    @keyframes drift2 {
+      0% { transform: translateX(2%) scale(1); opacity: 0.3; }
+      100% { transform: translateX(-2%) scale(1.3); opacity: 0.7; }
+    }
+
+    /* main glassmorphic card */
+    .game-container {
+      background: rgba(12, 18, 32, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 3.5rem;
+      padding: 1.8rem 2rem 2rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.2), inset 0 1px 1px rgba(255,255,255,0.1);
+      transition: all 0.3s;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* header with scores */
+    .score-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .score-card {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 2rem;
+      padding: 0.6rem 1.2rem;
+      text-align: center;
+      flex: 1;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+      transition: 0.2s;
+    }
+
+    .score-card h3 {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      font-weight: 500;
+      color: #aaf0ff;
+    }
+
+    .score-card .score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 8px cyan;
+      line-height: 1;
+    }
+
+    .turn-indicator {
+      background: linear-gradient(135deg, #1e2a3a, #0f1722);
+      border-radius: 3rem;
+      padding: 0.5rem 1rem;
+      text-align: center;
+      margin: 0 0 1.8rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1.3rem;
+      border: 1px solid rgba(255, 100, 200, 0.6);
+      box-shadow: 0 0 12px rgba(255, 80, 180, 0.3);
+    }
+
+    .turn-icon {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 6px currentColor);
+      transition: transform 0.2s;
+    }
+
+    /* game board grid */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      background: rgba(10, 15, 28, 0.8);
+      border-radius: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 800;
+      font-family: 'Poppins', monospace;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 8px 12px -4px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      color: white;
+      text-shadow: 0 0 12px currentColor;
+    }
+
+    .cell:hover {
+      transform: scale(1.02);
+      background: rgba(30, 45, 70, 0.9);
+      border-color: #0ff;
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.5);
+    }
+
+    /* X and O neon styles */
+    .cell.X {
+      color: #ff4d8c;
+      text-shadow: 0 0 15px #ff4d8c, 0 0 5px #ff1a66;
+    }
+
+    .cell.O {
+      color: #3eff9e;
+      text-shadow: 0 0 15px #3eff9e, 0 0 5px #00cc66;
+    }
+
+    /* winning highlight animation */
+    .cell.win-highlight {
+      animation: winPulse 0.6s ease-in-out 3 alternate;
+      background: radial-gradient(circle, rgba(255,215,0,0.4), rgba(255,100,0,0.2));
+      border-color: gold;
+      box-shadow: 0 0 30px gold;
+    }
+
+    @keyframes winPulse {
+      from { transform: scale(1); text-shadow: 0 0 8px gold; }
+      to { transform: scale(1.08); text-shadow: 0 0 28px gold; background: rgba(255,200,0,0.3);}
+    }
+
+    /* buttons row */
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 0.8rem;
+    }
+
+    button {
+      background: linear-gradient(95deg, #1f2a3e, #141c2c);
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #eef5ff;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      border-color: cyan;
+      box-shadow: 0 0 15px cyan;
+      background: linear-gradient(95deg, #2a3a55, #1a243b);
+    }
+
+    .ai-mode-active {
+      background: linear-gradient(95deg, #5e2a6e, #3a1c4a);
+      border-color: #ff66cc;
+      box-shadow: 0 0 12px #ff66cc;
+    }
+
+    .status-msg {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* responsive */
+    @media (max-width: 520px) {
+      .game-container { padding: 1rem; }
+      .cell { font-size: 2.8rem; border-radius: 1.2rem; }
+      .board { gap: 0.7rem; }
+      button { padding: 0.5rem 1rem; font-size: 0.8rem; }
+      .score-card .score { font-size: 1.6rem; }
+    }
